@@ -13,7 +13,7 @@ Reproducible ML benchmarking for CRISPR guide-activity prediction.
 1. [What this project is](#1-what-this-project-is)
 2. [Quick start](#2-quick-start)
 3. [Repository map](#3-repository-map)
-4. [**Concepts — start here**](#4-concepts-{start-here})
+4. [**Concepts start here**](#4-concepts-{start-here})
 5. [Design decisions and why](#5-design-decisions-and-why)
 6. [Results so far](#6-results-so-far)
 7. [A real bug we found](#7-a-real-bug-we-found)
