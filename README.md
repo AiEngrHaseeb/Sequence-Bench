@@ -756,6 +756,8 @@ gene-specific patterns — it only learns position-level rules (like the PAM
 preference) that transfer to any gene. That predicts higher-capacity models
 should fall further.
 
+![What honest evaluation costs each model](results/figures/fig1_correction.png)
+
 ```
 model     random          gene           raw drop (paired)   signs
 ridge     0.411 ±0.039    0.407 ±0.013    +0.004 ±0.039      3/5
@@ -784,6 +786,8 @@ the signal is largely linear and position-based.
 
 The full grid: 3 models × 2 splits × 4 fractions × 5 seeds = 120 cells, 360 rows
 in `results/runs.csv`.
+
+![Learning curves on both splits](results/figures/fig3_learning_curves.png)
 
 **Gene split (the honest one):**
 
@@ -830,6 +834,8 @@ look **more data-efficient than it is** (ridge 78% vs 71% at 10%).
 
 Scoring the Azimuth reference exposed a flaw in our own metric. Full mechanism in
 [4.12](#412-the-metric-artifact-and-the-frozen-predictor-trick).
+
+![The metric moves with sample size](results/figures/fig2_metric_artifact.png)
 
 ```
 azimuth  random : 0.656 ± 0.014
@@ -1011,15 +1017,26 @@ knowing when a benchmark's conclusions rest on a neural model.
 
 ## 10. Figures
 
-| | |
-|---|---|
-| `results/figures/fig1_correction.png` | What honest evaluation costs each model, with the uncorrected value behind it |
-| `results/figures/fig2_metric_artifact.png` | The frozen predictor against rows-per-gene — why the correction was needed |
-| `results/figures/fig3_learning_curves.png` | Both splits side by side, with the crossover marked |
-| `results/figures/fig4_trust_cards.png` | Per-model summary for a practitioner |
+Each figure carries its own title, reading instructions and provenance, so it
+stands alone when pulled into a slide. Rebuild them with `python phase7.py`.
 
-Rebuild them with `python phase7.py`. Each carries its own title, reading
-instructions and provenance, so it stands alone when pulled into a slide.
+**What honest evaluation costs each model**, with the uncorrected value shown
+behind it as a hollow marker:
+
+![fig1](results/figures/fig1_correction.png)
+
+**Why that correction was needed** — a frozen predictor scored against
+rows-per-gene, so every step is measurement rather than performance:
+
+![fig2](results/figures/fig2_metric_artifact.png)
+
+**Both splits side by side**, with the crossover marked:
+
+![fig3](results/figures/fig3_learning_curves.png)
+
+**The practitioner's summary** — one card per model:
+
+![fig4](results/figures/fig4_trust_cards.png)
 
 ---
 

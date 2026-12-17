@@ -311,6 +311,8 @@ only represent position-level rules, which transfer to any gene, so there is
 nothing gene-specific for it to lose. That predicts higher-capacity models
 should fall further.
 
+![What honest evaluation costs each model](results/figures/fig1_correction.png)
+
 ```
 model     random          gene           raw drop (paired)   signs
 ridge     0.411 ±0.039    0.407 ±0.013    +0.004 ±0.039      3/5
@@ -328,6 +330,8 @@ and as §4.1 indicated, much of the available signal is linear and
 position-based.
 
 ### 4.4 Learning curves and a crossover — RQ3
+
+![Learning curves on both splits](results/figures/fig3_learning_curves.png)
 
 Scores on the honest split across training-set size:
 
@@ -429,6 +433,8 @@ offset               : +0.043 ± 0.013
 
 Identical predictions, identical data, different number. Since nothing was
 learned, **that gap cannot be leakage or skill — it can only be the metric.**
+
+![The metric moves with sample size](results/figures/fig2_metric_artifact.png)
 
 ### 5.2 The mechanism
 
@@ -561,6 +567,8 @@ number.
 ## 7. Discussion
 
 ### 7.1 For the practitioner
+
+![Trust cards](results/figures/fig4_trust_cards.png)
 
 The practical output is a **trust card** per model — the honest score, the
 amount by which a random split would overstate it, and how much performance
