@@ -25,7 +25,13 @@ MIN_GENE_ROWS = 10
 
 
 def spearman(y_true: np.ndarray, y_pred: np.ndarray) -> float:
-    if len(y_true) < 3 or np.std(y_pred) == 0 or np.std(y_true) == 0:
+    """Spearman, or NaN where it is undefined.
+
+    A constant input has no ranking, so the correlation does not exist. Caught
+    with peak-to-peak rather than the standard deviation, which can be a tiny
+    non-zero float for values that are equal in every way that matters.
+    """
+    if len(y_true) < 3 or np.ptp(y_pred) == 0 or np.ptp(y_true) == 0:
         return float("nan")
     return float(stats.spearmanr(y_true, y_pred).statistic)
 

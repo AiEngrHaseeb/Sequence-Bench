@@ -92,10 +92,21 @@ def main() -> int:
     print("=" * 78)
 
     verdict = (
-        "ASLI farq hai." if abs(drop) > 2 * noise
-        else "shor ke andar hai -- asli farq NAHI."
+        "bigger than the noise." if abs(drop) > 2 * noise
+        else "inside the noise."
     )
-    print(f"\nDrop ({drop:+.3f}) vs shor (+/-{noise:.3f})  ->  {verdict}")
+    print(f"\nRaw drop ({drop:+.3f}) vs noise (+/-{noise:.3f})  ->  {verdict}")
+
+    print(
+        "\n  NOTE: this is the RAW drop, and it understates the real one.\n"
+        "  Per-gene Spearman is not comparable across these two splits: a gene\n"
+        "  in a gene-split test fold contributes all of its rows, while in the\n"
+        "  random split it contributes only about a fifth of them, and the\n"
+        "  metric shrinks on smaller samples. Phase 6 measures that offset with\n"
+        "  a frozen predictor (+0.043) and corrects for it; the calibrated drop\n"
+        "  for ridge is about +0.047, not +0.004. Run phase6.py for the\n"
+        "  corrected comparison."
+    )
     return 0
 
 

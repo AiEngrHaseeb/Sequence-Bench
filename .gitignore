@@ -1,0 +1,17 @@
+# Build noise only.
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Everything else is tracked on purpose.
+#
+# results/figures/  the README and both reports link to these; ignoring them
+#                   would leave broken links in the repository.
+# results/*.csv     48 KB of numbers. This project is about reproducibility,
+#                   so a reader should be able to check a figure against the
+#                   run that produced it without spending 12 minutes first.
+# data/raw/         504 KB, and it makes a clone runnable offline. The code
+#                   downloads it when missing, so this is convenience rather
+#                   than necessity -- but a self-contained repository is worth
+#                   half a megabyte.
