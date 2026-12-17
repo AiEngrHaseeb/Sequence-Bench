@@ -85,20 +85,47 @@ permits, so it has more to lose when that leakage is removed.
 
 This is the project's most useful discovery, and it was an accident.
 
-Azimuth's predictions are a **fixed column** — nothing is trained. Yet scoring
-them gave 0.700 on the gene split against 0.656 on the random one. Identical
-predictions, identical data, different number. Since nothing was learned, that
-gap **cannot** be leakage or skill. It can only be the metric.
+**The first result said nothing had happened.** Ridge scored 0.411 under the
+random split and 0.407 under gene hold-out — a difference of +0.004, which is
+ten times smaller than the seed noise. Read at face value: testing on genes the
+model has never seen costs it nothing.
 
-The cause is sample size. A random fold gives each gene about a fifth of its
+**The suspicion came from the reference.** Azimuth's predictions sit in the
+dataset as a fixed column; it is never trained here, so there is no `fit` call
+for it anywhere in the code. Scoring it meant running the same folds and reading
+values out of that column. Yet it came out at **0.656 on the random split and
+0.700 on the gene split**.
+
+Nothing was learned between those two numbers. A predictor that cannot learn
+cannot get better at anything — so a gap of +0.043 could not be skill, and could
+not be leakage. It could only be the measuring instrument.
+
+**The cause is sample size.** A random fold gives each gene about a fifth of its
 rows; a gene fold gives a tested gene all of them. Per-gene Spearman shrinks on
-smaller samples, so the random split was being measured with a systematic
-handicap.
+smaller samples, so the gene split had been collecting free credit all along.
 
-The fix follows from the observation: a predictor that **cannot learn** is an
-ideal control, exactly like a calibration standard in a laboratory. Anything
-that moves for it is measurement, not performance — so measure that movement and
-subtract it.
+**Removing that credit changes the answer.** If the gene split was being handed
++0.043 it had not earned, then ridge's gene-split score of 0.407 is really:
+
+```
+gene score, as measured      0.407
+free credit removed         -0.043
+                            ──────
+gene score, fairly measured  0.364
+
+random split                 0.411
+real gap                     0.411 - 0.364  =  +0.047
+```
+
+So the drop was never +0.004. It was **+0.047**, and it had been hidden because
+the two splits were cheating by almost exactly the same amount in opposite
+directions — the random split from leakage, the gene split from the metric. The
+two cancelled, and the result read as zero.
+
+The general fix follows from the observation: a predictor that **cannot learn**
+is an ideal control, exactly like a calibration standard in a laboratory.
+Anything that moves for it is measurement, not performance — so measure that
+movement and correct for it.
 
 ### 4.3 Which model wins depends on how much data you have
 
